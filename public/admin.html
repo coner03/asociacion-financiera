@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | Asociación Financiera</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">AF <span>Administración</span></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="miembros">Miembros</button>
+      <button class="nav-item" data-view="cargos">Cargos</button>
+      <button class="nav-item" data-view="abonos">Registrar abono</button>
+      <button class="nav-item" data-view="egresos">Egresos</button>
+      <button class="nav-item" data-view="corte">Corte de caja</button>
+    </nav>
+    <button id="logout" class="btn ghost">Cerrar sesión</button>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">Panel administrativo</span><h1 id="view-title">Dashboard</h1></div>
+      <div id="admin-name" class="user-chip"></div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div id="kpis" class="kpi-grid"></div>
+    </section>
+
+    <section id="miembros" class="view">
+      <div class="toolbar">
+        <h2>Catálogo de miembros</h2>
+      </div>
+      <form id="member-form" class="panel form-grid">
+        <label>Número de socio<input name="numero_socio" required></label>
+        <label>Nombre completo<input name="nombre_completo" required></label>
+        <label>Correo<input name="correo" type="email" required></label>
+        <label>Cuota mensual base<input name="cuota_mensual_base" type="number" min="0" step="0.01" value="500"></label>
+        <label>Contraseña inicial<input name="password" type="password" value="Socio123!" minlength="8"></label>
+        <button class="btn primary" type="submit">Guardar miembro</button>
+      </form>
+      <div class="table-wrap"><table id="members-table"></table></div>
+    </section>
+
+    <section id="cargos" class="view">
+      <div class="toolbar"><h2>Obligaciones financieras</h2></div>
+      <div class="two-columns">
+        <form id="monthly-form" class="panel form-grid">
+          <h3>Cuota mensual</h3>
+          <label>Mes<input name="mes" type="number" min="1" max="12" required></label>
+          <label>Año<input name="anio" type="number" min="2000" required></label>
+          <label>Concepto opcional<input name="concepto"></label>
+          <button class="btn primary" type="submit">Generar a socios activos</button>
+        </form>
+        <form id="extra-form" class="panel form-grid">
+          <h3>Cargo extraordinario</h3>
+          <label>Miembro<select name="id_usuario"><option value="">Todo el padrón activo</option></select></label>
+          <label>Concepto<input name="concepto" required></label>
+          <label>Monto<input name="monto" type="number" min="0.01" step="0.01" required></label>
+          <label>Vencimiento<input name="fecha_vencimiento" type="date"></label>
+          <button class="btn primary" type="submit">Emitir cargo</button>
+        </form>
+      </div>
+      <div class="filters">
+        <select id="cargo-member-filter"><option value="">Todos los socios</option></select>
+        <select id="cargo-status-filter"><option value="">Todos los estados</option><option>PENDIENTE</option><option>PARCIAL</option><option>LIQUIDADO</option></select>
+      </div>
+      <div class="table-wrap"><table id="charges-table"></table></div>
+    </section>
+
+    <section id="abonos" class="view">
+      <div class="toolbar"><h2>Registrar abono</h2></div>
+      <form id="payment-form" class="panel">
+        <div class="form-grid">
+          <label>Miembro<select id="payment-member" required></select></label>
+          <label>Método de pago<select name="metodo_pago" required><option>EFECTIVO</option><option>TRANSFERENCIA</option><option>TARJETA</option></select></label>
+          <label>Referencia<input name="referencia"></label>
+        </div>
+        <div id="payment-charges" class="charge-list"></div>
+        <div class="payment-total">Total a recibir: <strong id="payment-total">$0.00</strong></div>
+        <button class="btn primary" type="submit">Registrar abono</button>
+      </form>
+    </section>
+
+    <section id="egresos" class="view">
+      <div class="toolbar"><h2>Control de egresos</h2></div>
+      <form id="expense-form" class="panel form-grid">
+        <label>Concepto<input name="concepto" required></label>
+        <label>Categoría<select name="categoria"><option>Mantenimiento</option><option>Papelería</option><option>Eventos</option><option>Servicios</option><option>Otros</option></select></label>
+        <label>Monto<input name="monto" type="number" min="0.01" step="0.01" required></label>
+        <label>Fecha y hora<input name="fecha_egreso" type="datetime-local"></label>
+        <label>Comprobante<input name="comprobante_ref"></label>
+        <button class="btn primary" type="submit">Registrar egreso</button>
+      </form>
+      <div class="table-wrap"><table id="expenses-table"></table></div>
+    </section>
+
+    <section id="corte" class="view">
+      <div class="toolbar"><h2>Corte de caja</h2></div>
+      <form id="cut-form" class="panel form-grid">
+        <label>Fecha inicial<input name="fecha_inicio" type="date" required></label>
+        <label>Fecha final<input name="fecha_fin" type="date" required></label>
+        <label class="checkbox"><input name="guardar_auditoria" type="checkbox"> Guardar auditoría</label>
+        <button class="btn primary" type="submit">Calcular corte</button>
+        <button class="btn" id="export-csv" type="button" disabled>Exportar CSV</button>
+        <button class="btn" id="export-pdf" type="button" disabled>Exportar PDF</button>
+      </form>
+      <div id="cut-summary"></div>
+      <h3>Ingresos del periodo</h3><div class="table-wrap"><table id="cut-income-table"></table></div>
+      <h3>Egresos del periodo</h3><div class="table-wrap"><table id="cut-expense-table"></table></div>
+    </section>
+  </main>
+  <div id="toast-container"></div>
+  <script src="/js/api.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

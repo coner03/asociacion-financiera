@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Socio | Asociación Financiera</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">AF <span>Portal Socio</span></div>
+    <nav><button class="nav-item active">Mi estado de cuenta</button></nav>
+    <button id="logout" class="btn ghost">Cerrar sesión</button>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">Solo lectura</span><h1>Estado de cuenta</h1></div>
+      <div id="member-name" class="user-chip"></div>
+    </header>
+    <section id="member-profile" class="profile-panel"></section>
+    <div id="member-kpis" class="kpi-grid"></div>
+    <h2>Mis cargos</h2>
+    <div class="table-wrap"><table id="member-charges-table"></table></div>
+    <h2>Historial de abonos</h2>
+    <div class="table-wrap"><table id="member-payments-table"></table></div>
+  </main>
+  <div id="toast-container"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/socio.js"></script>
+</body>
+</html>
